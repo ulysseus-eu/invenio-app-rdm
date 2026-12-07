@@ -31,6 +31,10 @@ from .communities import (
     communities_home,
     community_collection,
     community_static_page,
+    organizations_detail,
+    organizations_home,
+    persons_detail,
+    persons_home
 )
 
 
@@ -78,6 +82,16 @@ def create_ui_blueprint(app):
     )
 
     blueprint.add_url_rule(
+        **create_url_rule(routes["person-detail"], persons_detail),
+        strict_slashes=False,
+    )
+
+    blueprint.add_url_rule(
+        **create_url_rule(routes["organization-detail"], organizations_detail),
+        strict_slashes=False,
+    )
+
+    blueprint.add_url_rule(
         **create_url_rule(routes["community-home"], communities_home)
     )
 
@@ -92,6 +106,15 @@ def create_ui_blueprint(app):
     blueprint.add_url_rule(
         **create_url_rule(routes["community-collection"], community_collection)
     )
+
+    blueprint.add_url_rule(
+        **create_url_rule(routes["person-home"], persons_home)
+    )
+
+    blueprint.add_url_rule(
+        **create_url_rule(routes["organization-home"], organizations_home)
+    )
+
     # Register error handlers
     blueprint.register_error_handler(
         PermissionDeniedError, record_permission_denied_error

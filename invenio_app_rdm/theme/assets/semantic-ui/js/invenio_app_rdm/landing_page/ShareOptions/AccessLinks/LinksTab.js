@@ -98,7 +98,7 @@ export class LinksTab extends Component {
 }
 
 LinksTab.propTypes = {
-  record: PropTypes.string.isRequired,
+  record: PropTypes.object.isRequired,
   results: PropTypes.array.isRequired,
   updateLinksState: PropTypes.func.isRequired,
   isAccessLinksExpirationRequired: PropTypes.bool.isRequired,

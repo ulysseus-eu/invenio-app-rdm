@@ -8,6 +8,7 @@ import React, { Component } from "react";
 import PropTypes from "prop-types";
 import { Header, Modal, Button } from "semantic-ui-react";
 import { RecordCommunitiesSearch } from "./RecordCommunitiesSearch";
+import { CommunityType } from "@js/invenio_communities";
 
 export class RecordCommunitiesListModal extends Component {
   constructor(props) {
@@ -32,6 +33,7 @@ export class RecordCommunitiesListModal extends Component {
       trigger,
       permissions,
       recordRequests,
+      communityType,
     } = this.props;
     const { recordParent } = this.state;
 
@@ -49,7 +51,7 @@ export class RecordCommunitiesListModal extends Component {
       >
         <Modal.Header>
           <Header as="h2" size="small" id="record-communities-header" className="mt-5">
-            {i18next.t("Communities")}
+            {i18next.t(communityType.getPluralCapitalized())}
           </Header>
         </Modal.Header>
 
@@ -60,6 +62,7 @@ export class RecordCommunitiesListModal extends Component {
           recordParent={recordParent}
           updateRecordCallback={this.handleRecordUpdate}
           recordRequests={recordRequests}
+          communityType={communityType}
         />
 
         <Modal.Actions>
@@ -80,10 +83,12 @@ RecordCommunitiesListModal.propTypes = {
   permissions: PropTypes.object.isRequired,
   recordParent: PropTypes.object.isRequired,
   recordRequests: PropTypes.object,
+  communityType: PropTypes.instanceOf(CommunityType),
 };
 
 RecordCommunitiesListModal.defaultProps = {
   modalOpen: false,
   trigger: undefined,
   recordRequests: {},
+  communityType: new CommunityType(),
 };

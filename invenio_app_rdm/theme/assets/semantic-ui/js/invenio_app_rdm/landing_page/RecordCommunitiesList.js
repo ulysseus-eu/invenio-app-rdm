@@ -19,11 +19,18 @@ import {
   HeaderSubheader,
   Icon,
 } from "semantic-ui-react";
+import { CommunityType } from "@js/invenio_communities";
 
 export class RecordCommunitiesList extends Component {
   render() {
-    const { communities, loading, error, maxDisplayedCommunities, recordRequests } =
-      this.props;
+    const {
+      communities,
+      loading,
+      error,
+      maxDisplayedCommunities,
+      recordRequests,
+      communityType,
+    } = this.props;
     let Element = null;
 
     if (loading) {
@@ -48,7 +55,7 @@ export class RecordCommunitiesList extends Component {
         <p>
           <i>
             <small>
-              {i18next.t("This record is not included in any communities yet.")}
+              {i18next.t(`This record is not included in any ${communityType.getSingular()} yet.`)}
             </small>
           </i>
         </p>
@@ -139,6 +146,7 @@ RecordCommunitiesList.propTypes = {
   loading: PropTypes.bool,
   error: PropTypes.string,
   recordRequests: PropTypes.object,
+  communityType: PropTypes.instanceOf(CommunityType),
 };
 
 RecordCommunitiesList.defaultProps = {
@@ -146,4 +154,5 @@ RecordCommunitiesList.defaultProps = {
   loading: false,
   error: "",
   recordRequests: {},
+  communityType: new CommunityType(),
 };

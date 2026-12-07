@@ -11,6 +11,7 @@ import PropTypes from "prop-types";
 import { Dropdown, Icon } from "semantic-ui-react";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import { SuccessIcon } from "@js/invenio_communities/members";
+import { CommunityType } from "@js/invenio_communities";
 
 export class CommunitiesManagementDropdown extends Component {
   constructor(props) {
@@ -89,13 +90,14 @@ export class CommunitiesManagementDropdown extends Component {
       recordCommunityEndpoint,
       recordUserCommunitySearchConfig,
       record,
+      communityType
     } = this.props;
 
     const options = [
       {
         id: "submit-to-community",
         value: "submit-to-community",
-        text: i18next.t("Submit to community"),
+        text: i18next.t(`Submit to ${communityType.getSingular()}`),
         icon: "plus",
       },
       {
@@ -107,7 +109,7 @@ export class CommunitiesManagementDropdown extends Component {
       {
         id: "manage-communities",
         value: "manage-communities",
-        text: i18next.t("Manage communities"),
+        text: i18next.t(`Manage ${communityType.getPlural()}`),
         icon: "settings",
       },
     ];
@@ -132,9 +134,9 @@ export class CommunitiesManagementDropdown extends Component {
         {!record.is_draft && (
           <Dropdown
             ref={this.dropdownRef}
-            id="modal-dropdown"
+            id={`modal-${communityType.getSingular()}-dropdown`}
             className="manage-menu-dropdown"
-            aria-label={i18next.t("Community management menu dropdown")}
+            aria-label={i18next.t(`${communityType.getSingularCapitalized()} management menu dropdown`)}
             closeOnChange
             direction="left"
             options={options}
@@ -156,6 +158,7 @@ export class CommunitiesManagementDropdown extends Component {
           recordCommunitySearchConfig={recordCommunitySearchConfig}
           recordUserCommunitySearchConfig={recordUserCommunitySearchConfig}
           record={record}
+          communityType={communityType}
         />
         <PendingCommunitiesModal
           modalOpen={pendingRequestModalOpen}
@@ -163,6 +166,7 @@ export class CommunitiesManagementDropdown extends Component {
           handleOnClose={() => this.togglePendingRequestsModal(false)}
           successActionCallback={this.handleSuccessAction}
           searchConfig={searchConfig}
+          communityType={communityType}
         />
       </>
     );
@@ -173,11 +177,12 @@ CommunitiesManagementDropdown.propTypes = {
   userCommunitiesMemberships: PropTypes.object.isRequired,
   recordCommunityEndpoint: PropTypes.string.isRequired,
   recordCommunitySearchConfig: PropTypes.object.isRequired,
-  recordUserCommunitySearchConfig: PropTypes.string.isRequired,
+  recordUserCommunitySearchConfig: PropTypes.object.isRequired,
   toggleManageCommunitiesModal: PropTypes.func.isRequired,
   actionSucceed: PropTypes.func,
   searchConfig: PropTypes.object.isRequired,
   record: PropTypes.object.isRequired,
+  communityType: PropTypes.instanceOf(CommunityType),
 };
 
 CommunitiesManagementDropdown.defaultProps = {

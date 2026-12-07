@@ -7,7 +7,15 @@
 
 """Routes for general pages provided by Invenio-App-RDM."""
 
-from flask import Blueprint, current_app, flash, render_template, request
+from flask import (
+    Blueprint,
+    current_app,
+    flash,
+    redirect,
+    render_template,
+    request,
+    url_for,
+)
 from flask_login import current_user
 from invenio_db import db
 from invenio_i18n import get_locale
@@ -56,6 +64,11 @@ def create_blueprint(app):
 #
 def index():
     """Frontpage."""
+    # Ulysseus: logged-in users who have not given their consent fill their profile first
+    if current_user.is_authenticated and not (current_user.user_profile or {}).get(
+        "consent_by_providing_my_consent"
+    ):
+        return redirect(url_for("invenio_userprofiles.profile"), code=303)
     return render_template(
         current_app.config["THEME_FRONTPAGE_TEMPLATE"],
         show_intro_section=current_app.config["THEME_SHOW_FRONTPAGE_INTRO_SECTION"],

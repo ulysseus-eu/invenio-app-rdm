@@ -791,6 +791,8 @@ APP_RDM_DEPOSIT_FORM_TEMPLATE = "invenio_app_rdm/records/deposit.html"
 APP_RDM_USER_DASHBOARD_ROUTES = {
     "uploads": "/me/uploads",
     "communities": "/me/communities",
+    "persons": "/me/persons",
+    "organizations": "/me/organizations",
     "requests": "/me/requests",
 }
 
@@ -1017,6 +1019,8 @@ APP_RDM_DETAIL_SIDE_BAR_TEMPLATES = [
     "invenio_app_rdm/records/details/side_bar/versions.html",
     "invenio_app_rdm/records/details/side_bar/external_resources.html",
     "invenio_app_rdm/records/details/side_bar/communities.html",
+    "invenio_app_rdm/records/details/side_bar/persons.html",
+    "invenio_app_rdm/records/details/side_bar/organizations.html",
     "invenio_app_rdm/records/details/side_bar/keywords_subjects.html",
     "invenio_app_rdm/records/details/side_bar/details.html",
     "invenio_app_rdm/records/details/side_bar/locations.html",
@@ -1101,6 +1105,10 @@ RDM_COMMUNITIES_ROUTES = {
     "community-browse": "/communities/<pid_value>/browse",
     "community-static-page": "/communities/<pid_value>/pages/<path:page_slug>",
     "community-collection": "/communities/<pid_value>/collections/<tree_slug>/<collection_slug>",
+    "person-detail": "/persons/<pid_value>/records",
+    "person-home": "/persons/<pid_value>/",
+    "organization-detail": "/organizations/<pid_value>/records",
+    "organization-home": "/organizations/<pid_value>/",
 }
 
 RDM_SEARCH_USER_COMMUNITIES = {

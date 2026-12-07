@@ -19,6 +19,7 @@ import {
   Pagination,
 } from "react-searchkit";
 import { Modal } from "semantic-ui-react";
+import { CommunityType } from "@js/invenio_communities";
 
 const appName = "InvenioAppRdm.RecordCommunitiesSearch";
 
@@ -35,6 +36,7 @@ export class RecordCommunitiesSearch extends Component {
       recordParent,
       updateRecordCallback,
       recordRequests,
+      communityType,
     } = this.props;
     const overriddenComponents = {
       [`${appName}.ResultsList.item`]: parametrize(RecordCommunitiesSearchItem, {
@@ -72,7 +74,7 @@ export class RecordCommunitiesSearch extends Component {
                   "className": "search",
                   "aria-label": i18next.t("Search"),
                 }}
-                placeholder={i18next.t("Search for community...")}
+                placeholder={i18next.t(`Search for ${communityType.getSingular()}...`)}
               />
             </Modal.Content>
 
@@ -101,8 +103,10 @@ RecordCommunitiesSearch.propTypes = {
   permissions: PropTypes.object.isRequired,
   recordParent: PropTypes.object.isRequired,
   recordRequests: PropTypes.object,
+  communityType: PropTypes.instanceOf(CommunityType),
 };
 
 RecordCommunitiesSearch.defaultProps = {
   recordRequests: {},
+  communityType: new CommunityType(),
 };

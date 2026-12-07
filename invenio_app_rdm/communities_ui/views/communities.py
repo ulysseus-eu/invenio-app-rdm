@@ -17,6 +17,7 @@ from invenio_communities.views.communities import (
     render_community_theme_template,
 )
 from invenio_communities.views.decorators import pass_community
+from invenio_communities.utils import CommunityType
 from invenio_i18n import get_locale
 from invenio_pages.proxies import current_pages_service
 from invenio_pages.records.errors import PageNotFoundError
@@ -32,7 +33,8 @@ from invenio_records_resources.services.errors import PermissionDeniedError
 def communities_detail(pid_value, community, community_ui):
     """Community detail page."""
     permissions = community.has_permissions_to(HEADER_PERMISSIONS)
-    endpoint = "/api/communities/{pid_value}/records"
+    community_type = CommunityType(community.data["metadata"].get("type", {"id": "community"})["id"])
+    endpoint = f"/api/{community_type.get_plural()}/{{pid_value}}/records"
 
     return render_community_theme_template(
         "invenio_communities/records/index.html",
@@ -45,6 +47,18 @@ def communities_detail(pid_value, community, community_ui):
         active_community_header_menu_item="search",
         endpoint=endpoint.format(pid_value=community.to_dict()["id"]),
     )
+
+
+@pass_community(serialize=True)
+def persons_detail(pid_value, community, community_ui):
+    """Person detail page."""
+    return communities_detail(pid_value=pid_value, community=community, community_ui=community_ui)
+
+
+@pass_community(serialize=True)
+def organizations_detail(pid_value, community, community_ui):
+    """Organization detail page."""
+    return communities_detail(pid_value=pid_value, community=community, community_ui=community_ui)
 
 
 @pass_community(serialize=True)
@@ -61,11 +75,24 @@ def communities_home(pid_value, community, community_ui):
     )
 
     if query_params or not theme_enabled:
-        url = url_for(
-            "invenio_app_rdm_communities.communities_detail",
-            pid_value=community.data["slug"],
-            **request.args,
-        )
+        if community.data["metadata"].get("type") and community.data["metadata"]["type"]["id"] == "person":
+            url = url_for(
+                "invenio_communities.persons_profile",
+                pid_value=community.data["slug"],
+                **request.args
+            )
+        elif community.data["metadata"].get("type") and community.data["metadata"]["type"]["id"] == "organization":
+            url = url_for(
+                "invenio_app_rdm_communities.organizations_detail",
+                pid_value=community.data["slug"],
+                **request.args
+            )
+        else:
+            url = url_for(
+                "invenio_app_rdm_communities.communities_detail",
+                pid_value=community.data["slug"],
+                **request.args,
+            )
         return redirect(url)
 
     if theme_enabled:
@@ -200,3 +227,16 @@ def community_collection(
         logo=logo,
         permissions=community.has_permissions_to(HEADER_PERMISSIONS),
     )
+
+
+@pass_community(serialize=True)
+def persons_home(pid_value, community, community_ui):
+    """Person home page."""
+    return communities_home(pid_value=pid_value, community=community, community_ui=community_ui)
+
+
+@pass_community(serialize=True)
+def organizations_home(pid_value, community, community_ui):
+    """Organization home page."""
+    return communities_home(pid_value=pid_value, community=community, community_ui=community_ui)
+

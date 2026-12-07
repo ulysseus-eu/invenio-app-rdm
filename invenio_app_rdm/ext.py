@@ -128,6 +128,27 @@ def init_menu(app):
             "order": 3,
         },
     }
+    show_specific_communities = app.config.get("COMMUNITIES_SHOW_SPECIFIC_TYPES", False)
+    if show_specific_communities:
+        user_dashboard_menu_config.update(
+            {
+                "organizations": {
+                    "endpoint": "invenio_app_rdm_users.organizations",
+                    "text": _("Organizations"),
+                    "order": 3,
+                },
+                "persons": {
+                    "endpoint": "invenio_app_rdm_users.persons",
+                    "text": _("Persons"),
+                    "order": 4,
+                },
+                "requests": {
+                    "endpoint": "invenio_app_rdm_users.requests",
+                    "text": _("Requests"),
+                    "order": 5,
+                },
+            }
+        );
 
     # apply dashboard-config overrides
     for submenu_name, submenu_kwargs in app.config[
@@ -193,3 +214,62 @@ def init_menu(app):
             visible_when=permission_check_func,
             permissions="can_read",
         )
+    if show_specific_communities:
+        persons = current_menu.submenu("persons")
+        persons.submenu("home").register(
+            "invenio_app_rdm_communities.persons_home",
+            text=_("Home"),
+            order=5,
+            visible_when=_is_branded_community,
+            expected_args=["pid_value"],
+            **dict(icon="home", permissions="can_read"),
+        )
+
+        persons.submenu("search").register(
+            "invenio_app_rdm_communities.persons_detail",
+            text=_("Records"),
+            order=10,
+            expected_args=["pid_value"],
+            **dict(icon="search", permissions=True),
+        )
+        persons.submenu("submit").register(
+            "invenio_app_rdm_communities.community_static_page",
+            text=_("Submit"),
+            order=15,
+            visible_when=_is_branded_community,
+            endpoint_arguments_constructor=lambda: {
+                "pid_value": request.view_args["pid_value"],
+                "page_slug": "how-to-submit",
+            },
+            **dict(icon="upload", permissions="can_read"),
+        )
+
+        organizations = current_menu.submenu("organizations")
+        organizations.submenu("home").register(
+            "invenio_app_rdm_communities.organizations_home",
+            text=_("Home"),
+            order=5,
+            visible_when=_is_branded_community,
+            expected_args=["pid_value"],
+            **dict(icon="home", permissions="can_read"),
+        )
+
+        organizations.submenu("search").register(
+            "invenio_app_rdm_communities.organizations_detail",
+            text=_("Records"),
+            order=10,
+            expected_args=["pid_value"],
+            **dict(icon="search", permissions=True),
+        )
+        organizations.submenu("submit").register(
+            "invenio_app_rdm_communities.community_static_page",
+            text=_("Submit"),
+            order=15,
+            visible_when=_is_branded_community,
+            endpoint_arguments_constructor=lambda: {
+                "pid_value": request.view_args["pid_value"],
+                "page_slug": "how-to-submit",
+            },
+            **dict(icon="upload", permissions="can_read"),
+        )
+

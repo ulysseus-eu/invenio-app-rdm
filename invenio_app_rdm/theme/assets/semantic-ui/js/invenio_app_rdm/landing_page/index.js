@@ -14,6 +14,7 @@ import { RecordCitationField } from "./RecordCitationField";
 import { ExportDropdown } from "./ExportDropdown";
 import { CommunitiesManagement } from "./CommunitiesManagement";
 import Overridable, { OverridableContext, overrideStore } from "react-overridable";
+import { CommunityType } from "@js/invenio_communities";
 
 const overriddenComponents = overrideStore.getAll();
 
@@ -126,9 +127,106 @@ if (sidebarCommunitiesManageDiv) {
           searchConfig={pendingCommunitiesSearchConfig}
           record={record}
           recordRequests={recordRequests}
+          communityType={new CommunityType("community")}
         />
       </Overridable>
     </OverridableContext.Provider>,
     sidebarCommunitiesManageDiv
+  );
+}
+
+const sidebarPersonsManageDiv = document.getElementById(
+  "sidebar-persons-manage"
+);
+if (sidebarPersonsManageDiv) {
+  const userCommunitiesMemberships = JSON.parse(
+    sidebarPersonsManageDiv.dataset.userCommunitiesMemberships
+  );
+  const recordCommunityEndpoint =
+    sidebarPersonsManageDiv.dataset.recordCommunityEndpoint;
+  const recordCommunitySearchConfig = JSON.parse(
+    sidebarPersonsManageDiv.dataset.recordCommunitySearchConfig
+  );
+  const recordUserCommunitySearchConfig = JSON.parse(
+    sidebarPersonsManageDiv.dataset.recordUserCommunitySearchConfig
+  );
+  const pendingCommunitiesSearchConfig = JSON.parse(
+    sidebarPersonsManageDiv.dataset.pendingCommunitiesSearchConfig
+  );
+  const permissions = JSON.parse(sidebarPersonsManageDiv.dataset.permissions);
+  const record = JSON.parse(sidebarPersonsManageDiv.dataset.record);
+  ReactDOM.render(
+    <OverridableContext.Provider value={overriddenComponents}>
+      <Overridable
+        id="InvenioAppRdm.RecordLandingPage.CommunitiesManagement.container"
+        userCommunitiesMemberships={userCommunitiesMemberships}
+        recordCommunityEndpoint={recordCommunityEndpoint}
+        recordUserCommunitySearchConfig={recordUserCommunitySearchConfig}
+        recordCommunitySearchConfig={recordCommunitySearchConfig}
+        permissions={permissions}
+        searchConfig={pendingCommunitiesSearchConfig}
+        record={record}
+      >
+        <CommunitiesManagement
+          userCommunitiesMemberships={userCommunitiesMemberships}
+          recordCommunityEndpoint={recordCommunityEndpoint}
+          recordUserCommunitySearchConfig={recordUserCommunitySearchConfig}
+          recordCommunitySearchConfig={recordCommunitySearchConfig}
+          permissions={permissions}
+          searchConfig={pendingCommunitiesSearchConfig}
+          record={record}
+          communityType={new CommunityType("person")}
+        />
+      </Overridable>
+    </OverridableContext.Provider>,
+    sidebarPersonsManageDiv
+  );
+}
+
+const sidebarOrganizationsManageDiv = document.getElementById(
+  "sidebar-organizations-manage"
+);
+if (sidebarOrganizationsManageDiv) {
+  const userCommunitiesMemberships = JSON.parse(
+    sidebarOrganizationsManageDiv.dataset.userCommunitiesMemberships
+  );
+  const recordCommunityEndpoint =
+    sidebarOrganizationsManageDiv.dataset.recordCommunityEndpoint;
+  const recordCommunitySearchConfig = JSON.parse(
+    sidebarOrganizationsManageDiv.dataset.recordCommunitySearchConfig
+  );
+  const recordUserCommunitySearchConfig = JSON.parse(
+    sidebarOrganizationsManageDiv.dataset.recordUserCommunitySearchConfig
+  );
+  const pendingCommunitiesSearchConfig = JSON.parse(
+    sidebarOrganizationsManageDiv.dataset.pendingCommunitiesSearchConfig
+  );
+  const permissions = JSON.parse(sidebarOrganizationsManageDiv.dataset.permissions);
+  const record = JSON.parse(sidebarOrganizationsManageDiv.dataset.record);
+  ReactDOM.render(
+    <OverridableContext.Provider value={overriddenComponents}>
+      <Overridable
+        id="InvenioAppRdm.RecordLandingPage.CommunitiesManagement.container"
+        userCommunitiesMemberships={userCommunitiesMemberships}
+        recordCommunityEndpoint={recordCommunityEndpoint}
+        recordUserCommunitySearchConfig={recordUserCommunitySearchConfig}
+        recordCommunitySearchConfig={recordCommunitySearchConfig}
+        permissions={permissions}
+        searchConfig={pendingCommunitiesSearchConfig}
+        record={record}
+      >
+        <CommunitiesManagement
+          userCommunitiesMemberships={userCommunitiesMemberships}
+          recordCommunityEndpoint={recordCommunityEndpoint}
+          recordUserCommunitySearchConfig={recordUserCommunitySearchConfig}
+          recordCommunitySearchConfig={recordCommunitySearchConfig}
+          permissions={permissions}
+          searchConfig={pendingCommunitiesSearchConfig}
+          record={record}
+          communityType={new CommunityType("organization")}
+        />
+      </Overridable>
+    </OverridableContext.Provider>,
+    sidebarOrganizationsManageDiv
   );
 }

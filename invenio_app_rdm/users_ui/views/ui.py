@@ -8,7 +8,13 @@ from flask import Blueprint, current_app, render_template
 from flask_login import current_user
 
 from ..searchapp import search_app_context
-from .dashboard import communities, requests, uploads
+from .dashboard import (
+    communities,
+    organizations,
+    requests,
+    uploads,
+    persons
+)
 
 
 #
@@ -50,6 +56,16 @@ def create_ui_blueprint(app):
     blueprint.add_url_rule(
         routes["communities"],
         view_func=communities,
+    )
+
+    blueprint.add_url_rule(
+        routes["persons"],
+        view_func=persons,
+    )
+
+    blueprint.add_url_rule(
+        routes["organizations"],
+        view_func=organizations,
     )
 
     blueprint.add_url_rule(
