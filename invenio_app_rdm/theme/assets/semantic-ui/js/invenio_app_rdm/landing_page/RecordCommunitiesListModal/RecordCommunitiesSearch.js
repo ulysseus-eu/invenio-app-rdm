@@ -74,7 +74,7 @@ export class RecordCommunitiesSearch extends Component {
                   "className": "search",
                   "aria-label": i18next.t("Search"),
                 }}
-                placeholder={i18next.t(`Search for ${communityType.getSingular()}...`)}
+                placeholder={i18next.t("Search for {{- type}}...", { type: communityType.getLabel() })}
               />
             </Modal.Content>
 

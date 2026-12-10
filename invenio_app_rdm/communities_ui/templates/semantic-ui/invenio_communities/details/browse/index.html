@@ -41,7 +41,8 @@
       </a>
     </div>
     <div class="ui divider mt-0"></div>
-    <div id="subcommunities-container" data-api-endpoint='{{ subcommunities_endpoint }}'></div>
+    <div id="subcommunities-container" data-api-endpoint='{{ subcommunities_endpoint }}'
+      data-community-type='{{ ((community_ui.metadata or {}).type or {}).id or "" }}'></div>
   </div>
 {% endif %}
 {%- endblock page_body %}

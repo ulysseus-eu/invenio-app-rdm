@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: MIT
 """Request views module."""
 
-from flask import abort, g, redirect, request, url_for
+from flask import abort, current_app, g, redirect, request, url_for
 from invenio_collections.errors import (
     CollectionNotFound,
     CollectionTreeNotFound,
@@ -75,24 +75,19 @@ def communities_home(pid_value, community, community_ui):
     )
 
     if query_params or not theme_enabled:
-        if community.data["metadata"].get("type") and community.data["metadata"]["type"]["id"] == "person":
-            url = url_for(
-                "invenio_communities.persons_profile",
-                pid_value=community.data["slug"],
-                **request.args
-            )
-        elif community.data["metadata"].get("type") and community.data["metadata"]["type"]["id"] == "organization":
-            url = url_for(
-                "invenio_app_rdm_communities.organizations_detail",
-                pid_value=community.data["slug"],
-                **request.args
-            )
-        else:
-            url = url_for(
-                "invenio_app_rdm_communities.communities_detail",
-                pid_value=community.data["slug"],
-                **request.args,
-            )
+        # Landing page by type (COMMUNITIES_HOME_REDIRECT_BY_TYPE); query
+        # parameters are a records search, so they open the type's records.
+        type_id = (community.data["metadata"].get("type") or {}).get("id")
+        records_endpoint = (
+            "invenio_app_rdm_communities."
+            f"{CommunityType(type_id or CommunityType.community).get_plural()}_detail"
+        )
+        endpoint = records_endpoint
+        if not query_params:
+            endpoint = current_app.config.get(
+                "COMMUNITIES_HOME_REDIRECT_BY_TYPE", {}
+            ).get(type_id, records_endpoint)
+        url = url_for(endpoint, pid_value=community.data["slug"], **request.args)
         return redirect(url)
 
     if theme_enabled:

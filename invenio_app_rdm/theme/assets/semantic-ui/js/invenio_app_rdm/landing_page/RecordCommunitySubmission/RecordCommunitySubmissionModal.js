@@ -122,11 +122,11 @@ export class RecordCommunitySubmissionModal extends Component {
     const apiConfigs = {
       allCommunities: {
         ...recordCommunitySearchConfig,
-        toggleText: i18next.t(`Search in all ${communityType.getPlural()}`),
+        toggleText: i18next.t("Search in all {{- types}}", { types: communityType.getPluralLabel() }),
       },
       myCommunities: {
         ...recordUserCommunitySearchConfig,
-        toggleText: i18next.t(`Search in my ${communityType.getPlural()}`),
+        toggleText: i18next.t("Search in my {{- types}}", { types: communityType.getPluralLabel() }),
       },
     };
 
@@ -138,7 +138,7 @@ export class RecordCommunitySubmissionModal extends Component {
           modalOpen={modalOpen}
           userCommunitiesMemberships={userCommunitiesMemberships}
           onModalChange={toggleModal}
-          modalHeader={i18next.t(`Select a ${communityType.getSingular()}`)}
+          modalHeader={i18next.t("Select a {{- type}}", { type: communityType.getLabel() })}
           apiConfigs={apiConfigs}
           handleClose={handleClose}
           record={record}

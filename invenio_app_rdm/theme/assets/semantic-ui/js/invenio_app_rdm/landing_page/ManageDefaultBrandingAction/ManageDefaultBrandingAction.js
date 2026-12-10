@@ -8,6 +8,7 @@ import { Button, Message, Popup } from "semantic-ui-react";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import { http, withCancel } from "react-invenio-forms";
 import PropTypes from "prop-types";
+import { CommunityType } from "@js/invenio_communities";
 
 export class ManageDefaultBrandingAction extends Component {
   constructor(props) {
@@ -51,6 +52,7 @@ export class ManageDefaultBrandingAction extends Component {
     const { loading } = this.state;
     const { result, isCommunityDefault } = this.props;
     const communityTitle = result.metadata.title;
+    const type = new CommunityType(result.metadata.type?.id).getLabel();
 
     return isCommunityDefault ? (
       <Popup
@@ -72,7 +74,8 @@ export class ManageDefaultBrandingAction extends Component {
           />
         }
         content={i18next.t(
-          "Remove this community from appearing on top of the record details page."
+          "Remove this {{- type}} from appearing on top of the record details page.",
+          { type }
         )}
         position="top center"
       />
@@ -96,7 +99,8 @@ export class ManageDefaultBrandingAction extends Component {
           />
         }
         content={i18next.t(
-          "Set this community to appear on the top of the record details page."
+          "Set this {{- type}} to appear on the top of the record details page.",
+          { type }
         )}
         position="top center"
       />

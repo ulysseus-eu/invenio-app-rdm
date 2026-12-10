@@ -12,6 +12,7 @@ import {
   CommunityItem,
   ResultsGridItemTemplate,
   CommunitiesEmptySearchResults,
+  pageCommunityType,
 } from "@js/invenio_communities/community";
 import { RDMRecordSearchBarElement } from "../search/components";
 import { DashboardResultView, DashboardSearchLayoutHOC } from "./base";
@@ -25,10 +26,13 @@ import { overrideStore, parametrize } from "react-overridable";
 
 export const appName = "InvenioAppRdm.DashboardCommunities";
 
+// /me/communities, /me/persons...: the template sets the page's community type
+const dashboardTypes = pageCommunityType().getPluralLabel();
+
 export const DashboardCommunitiesSearchLayout = DashboardSearchLayoutHOC({
-  searchBarPlaceholder: i18next.t("Search in my communities..."),
+  searchBarPlaceholder: i18next.t("Search in my {{- types}}...", { types: dashboardTypes }),
   appName: appName,
-  mineLabel: i18next.t("My communities"),
+  mineLabel: i18next.t("My {{- types}}", { types: dashboardTypes }),
 });
 
 const DashboardResultViewWAppName = parametrize(DashboardResultView, {

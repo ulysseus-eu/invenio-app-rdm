@@ -55,7 +55,7 @@ export class RecordCommunitiesList extends Component {
         <p>
           <i>
             <small>
-              {i18next.t(`This record is not included in any ${communityType.getSingular()} yet.`)}
+              {i18next.t("This record is not included in any {{- type}} yet.", { type: communityType.getLabel() })}
             </small>
           </i>
         </p>
@@ -81,7 +81,9 @@ export class RecordCommunitiesList extends Component {
                           community.parent !== undefined) && (
                           <p className="ml-5 display-inline-block">
                             <Popup
-                              content={i18next.t("Verified community")}
+                              content={i18next.t("Verified {{- type}}", {
+                                type: new CommunityType(community.metadata.type?.id).getLabel(),
+                              })}
                               trigger={
                                 <Icon
                                   size="small"

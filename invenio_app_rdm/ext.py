@@ -139,7 +139,7 @@ def init_menu(app):
                 },
                 "persons": {
                     "endpoint": "invenio_app_rdm_users.persons",
-                    "text": _("Persons"),
+                    "text": _("Experts"),
                     "order": 4,
                 },
                 "requests": {

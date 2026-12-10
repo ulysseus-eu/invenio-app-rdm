@@ -75,7 +75,9 @@ export class CommunitiesManagement extends Component {
       if (error !== "UNMOUNTED") {
         this.setState({
           loading: false,
-          error: i18next.t("An error occurred while fetching communities."),
+          error: i18next.t("An error occurred while fetching {{- types}}.", {
+            types: this.state.communityType.getPluralLabel(),
+          }),
         });
       }
     }
@@ -108,7 +110,7 @@ export class CommunitiesManagement extends Component {
             className="flex align-items-baseline mt-0"
             attached="top"
           >
-            {i18next.t(communityType.getPluralCapitalized())}
+            {communityType.getPluralLabelCapitalized()}
             {permissions.can_manage && (
               <CommunitiesManagementDropdown
                 actionSucceed={this.handleRefresh}
@@ -156,8 +158,9 @@ export class CommunitiesManagement extends Component {
                   aria-controls="record-communities-list-modal"
                   onClick={() => this.toggleManageCommunitiesModal(true)}
                 >
-                  {i18next.t("View all {{count}} communities", {
+                  {i18next.t("View all {{count}} {{- types}}", {
                     count: communities.length,
+                    types: communityType.getPluralLabel(),
                   })}
                 </Button>
               </Container>

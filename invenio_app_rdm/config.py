@@ -1117,6 +1117,12 @@ RDM_SEARCH_USER_COMMUNITIES = {
 }
 """User communities search configuration (i.e list of user communities)"""
 
+RDM_SEARCH_USER_PERSONS = {
+    "facets": ["visibility"],
+    "sort": ["bestmatch", "newest", "oldest"],
+}
+"""User persons (experts) search configuration: the type facet would only show "Expert"."""
+
 RDM_SEARCH_USER_REQUESTS = {
     "facets": ["type", "status"],
     "sort": ["bestmatch", "newest", "oldest", "newestactivity", "oldestactivity"],

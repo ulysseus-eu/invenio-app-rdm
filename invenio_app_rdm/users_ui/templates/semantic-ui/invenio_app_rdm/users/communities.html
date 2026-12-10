@@ -3,7 +3,7 @@
   SPDX-FileCopyrightText: 2020 Northwestern University.
   SPDX-License-Identifier: MIT
 #}
-{%- set title = _(community_type.get_plural_capitalized()) %}
+{%- set title = community_type.get_plural_label_capitalized() %}
 {%- extends "invenio_app_rdm/users/base.html" %}
 
 {% set active_dashboard_menu_item = community_type.get_plural() %}
@@ -16,7 +16,8 @@
 {%- block user_dashboard_body %}
   <div
     id="invenio-search-config"
-    data-invenio-search-config='{{ search_app_rdm_user_communities_config(app_id="InvenioAppRdm.DashboardCommunities", endpoint="/api/user/"+community_type.get_plural(), overrides={"objectSearched": community_type.get_plural()}) | tojson }}'
+    data-invenio-search-config='{{ search_app_rdm_user_communities_config(app_id="InvenioAppRdm.DashboardCommunities", config_name="RDM_SEARCH_USER_PERSONS" if community_type.community_type == "person" else "RDM_SEARCH_USER_COMMUNITIES", endpoint="/api/user/"+community_type.get_plural(), overrides={"objectSearched": community_type.get_plural()}) | tojson }}'
+    data-community-type='{{ community_type.community_type }}'
     data-can-create-community='{{ can_create_community | tojson }}'
   >
   </div>

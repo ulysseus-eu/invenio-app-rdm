@@ -63,7 +63,8 @@ export class PendingCommunitiesSearch extends Component {
                   "aria-label": i18next.t("Search"),
                 }}
                 placeholder={i18next.t(
-                  `Search for pending submissions to ${communityType.getPlural()}...`
+                  "Search for pending submissions to {{- types}}...",
+                  { types: communityType.getPluralLabel() }
                 )}
               />
             </Modal.Content>

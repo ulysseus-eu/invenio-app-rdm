@@ -9,6 +9,7 @@ import { Button, Modal, Message, Icon, Checkbox, Popup } from "semantic-ui-react
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import { http, ErrorMessage } from "react-invenio-forms";
 import PropTypes from "prop-types";
+import { CommunityType } from "@js/invenio_communities";
 
 export class RemoveFromCommunityAction extends Component {
   constructor(props) {
@@ -86,6 +87,8 @@ export class RemoveFromCommunityAction extends Component {
     } = this.state;
     const { result, canRemoveCommunity } = this.props;
     const communityTitle = result.metadata.title;
+    const communityType = new CommunityType(result.metadata.type?.id);
+    const type = communityType.getLabel();
 
     const removeButton = (
       <Button
@@ -110,17 +113,19 @@ export class RemoveFromCommunityAction extends Component {
         ) : (
           <Popup
             content={i18next.t(
-              "You don't have permission to remove this community from the record"
+              "You don't have permission to remove this {{- type}} from the record",
+              { type }
             )}
             trigger={<span>{removeButton}</span>}
           />
         )}
         <Modal size="tiny" dimmer="blurring" open={modalOpen}>
-          <Modal.Header as="h2">{i18next.t("Remove community")}</Modal.Header>
+          <Modal.Header as="h2">{i18next.t("Remove {{- type}}", { type: communityType.getLabelCapitalized() })}</Modal.Header>
           <Modal.Content>
             <p>
               {i18next.t(
-                "Are you sure you want to remove the record from the community?"
+                "Are you sure you want to remove the record from the {{- type}}?",
+                { type }
               )}
             </p>
 
@@ -150,7 +155,8 @@ export class RemoveFromCommunityAction extends Component {
                 <Checkbox
                   id="records-confirm"
                   label={i18next.t(
-                    "The record can only be re-included in the community by going through a new review by the community curators."
+                    "The record can only be re-included in the {{- type}} by going through a new review by the community curators.",
+                    { type }
                   )}
                   checked={checkboxRecords}
                   onChange={this.handleCheckboxChange}

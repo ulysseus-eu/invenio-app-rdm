@@ -97,7 +97,7 @@ export class CommunitiesManagementDropdown extends Component {
       {
         id: "submit-to-community",
         value: "submit-to-community",
-        text: i18next.t(`Submit to ${communityType.getSingular()}`),
+        text: i18next.t("Submit to {{- type}}", { type: communityType.getLabel() }),
         icon: "plus",
       },
       {
@@ -109,7 +109,7 @@ export class CommunitiesManagementDropdown extends Component {
       {
         id: "manage-communities",
         value: "manage-communities",
-        text: i18next.t(`Manage ${communityType.getPlural()}`),
+        text: i18next.t("Manage {{- types}}", { types: communityType.getPluralLabel() }),
         icon: "settings",
       },
     ];
@@ -136,7 +136,7 @@ export class CommunitiesManagementDropdown extends Component {
             ref={this.dropdownRef}
             id={`modal-${communityType.getSingular()}-dropdown`}
             className="manage-menu-dropdown"
-            aria-label={i18next.t(`${communityType.getSingularCapitalized()} management menu dropdown`)}
+            aria-label={i18next.t("{{- type}} management menu dropdown", { type: communityType.getLabelCapitalized() })}
             closeOnChange
             direction="left"
             options={options}

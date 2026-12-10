@@ -15,6 +15,7 @@ import { Count, Sort } from "react-searchkit";
 import { Button, Container, Grid } from "semantic-ui-react";
 import { GridResponsiveSidebarColumn } from "react-invenio-forms";
 import PropTypes from "prop-types";
+import { pageCommunityType } from "@js/invenio_communities/community";
 
 export const CommunityRecordsSearchAppLayout = ({ config, appName }) => {
   const [sidebarVisible, setSidebarVisible] = React.useState(false);
@@ -34,7 +35,11 @@ export const CommunityRecordsSearchAppLayout = ({ config, appName }) => {
         <Grid.Column mobile={14} tablet={14} computer={12} floated="right">
           <Grid>
             <Grid.Column width={16}>
-              <SearchBar placeholder={i18next.t("Search records in community...")} />
+              <SearchBar
+                placeholder={i18next.t("Search records in {{- type}}...", {
+                  type: pageCommunityType().getLabel(),
+                })}
+              />
             </Grid.Column>
 
             <Grid.Column width={4} textAlign="left">

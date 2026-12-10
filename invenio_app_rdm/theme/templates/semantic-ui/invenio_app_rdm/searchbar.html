@@ -15,7 +15,7 @@
             },
             {
                 "key": "communities",
-                "text": _("In this community"),
+                "text": _("In this %(type)s", type=(community | community_type_label) | safe),
                 "value": url_for("invenio_app_rdm_communities.communities_detail", pid_value=community.slug),
             },
             {
@@ -28,7 +28,7 @@
           {% set options = [
             {
                 "key": "communities",
-                "text": _("In this community"),
+                "text": _("In this %(type)s", type=(community | community_type_label) | safe),
                 "value": url_for("invenio_app_rdm_communities.communities_detail", pid_value=community.slug),
             },
             {

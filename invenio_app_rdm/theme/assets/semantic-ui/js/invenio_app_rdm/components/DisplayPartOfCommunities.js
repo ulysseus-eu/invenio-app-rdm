@@ -7,6 +7,7 @@ import React, { Fragment } from "react";
 import PropTypes from "prop-types";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import { Popup, Icon } from "semantic-ui-react";
+import { CommunityType } from "@js/invenio_communities";
 
 export const DisplayPartOfCommunities = ({ communities }) => {
   const PartOfCommunities = () => {
@@ -51,7 +52,9 @@ export const DisplayPartOfCommunities = ({ communities }) => {
                 {(community.children?.allow || community.parent !== undefined) && (
                   <Popup
                     trigger={<Icon name="check outline circle" color="green mr-0" />}
-                    content={i18next.t("Verified community")}
+                    content={i18next.t("Verified {{- type}}", {
+                      type: new CommunityType(community.metadata?.type?.id).getLabel(),
+                    })}
                     position="top center"
                   />
                 )}

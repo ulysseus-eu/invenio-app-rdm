@@ -51,7 +51,7 @@ export class RecordCommunitiesListModal extends Component {
       >
         <Modal.Header>
           <Header as="h2" size="small" id="record-communities-header" className="mt-5">
-            {i18next.t(communityType.getPluralCapitalized())}
+            {communityType.getPluralLabelCapitalized()}
           </Header>
         </Modal.Header>
 

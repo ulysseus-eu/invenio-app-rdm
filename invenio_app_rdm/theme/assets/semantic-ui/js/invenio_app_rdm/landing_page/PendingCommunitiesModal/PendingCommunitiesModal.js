@@ -34,7 +34,7 @@ export class PendingCommunitiesModal extends Component {
       >
         <Modal.Header>
           <Header as="h2" size="small" id="record-communities-header" className="mt-5">
-            {i18next.t(`Pending ${communityType.getPlural()}`)}
+            {i18next.t("Pending {{- types}}", { types: communityType.getPluralLabel() })}
           </Header>
         </Modal.Header>
 

@@ -8,7 +8,7 @@ import ReactDOM from "react-dom";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import _get from "lodash/get";
 
-import { CommunitiesCardGroup } from "@js/invenio_communities/community";
+import { CommunitiesCardGroup, pageCommunityType } from "@js/invenio_communities/community";
 
 const subCommunitiesContainer = document.getElementById("subcommunities-container");
 const apiEndpoint = _get(subCommunitiesContainer.dataset, "apiEndpoint");
@@ -17,7 +17,9 @@ if (subCommunitiesContainer) {
   ReactDOM.render(
     <CommunitiesCardGroup
       fetchDataUrl={`${apiEndpoint}?sort=oldest&page=1&size=5`}
-      emptyMessage={i18next.t("This community has no subcommunities")}
+      emptyMessage={i18next.t("This {{- type}} has no subcommunities", {
+        type: pageCommunityType().getLabel(),
+      })}
       defaultLogo="/static/images/square-placeholder.png"
     />,
     subCommunitiesContainer
